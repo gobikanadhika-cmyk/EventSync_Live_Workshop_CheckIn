@@ -1,0 +1,10 @@
+venv/
+env/
+__pycache__/
+*.pyc
+*.db
+instance/
+static/qr_codes/
+.vscode/
+.DS_Store
+Thumbs.db

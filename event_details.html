@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventSync</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4ff;
+            padding: 25px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1,
+        h2 {
+            color: #4035a8;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f8f8ff;
+            border-radius: 8px;
+        }
+
+        input,
+        textarea {
+            padding: 10px;
+            margin: 6px 0;
+            width: 95%;
+            max-width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #5145cd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .green {
+            background: #198754;
+        }
+
+        .red {
+            background: #dc3545;
+        }
+
+        .participant {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        img {
+            width: 130px;
+            height: 130px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>{{ event.name }}</h1>
+
+        <p><strong>Description:</strong> {{ event.description }}</p>
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+
+        <a href="{{ url_for('qr_scanner', event_id=event.id) }}">
+            <button type="button">Open QR Scanner</button>
+        </a>
+
+        <a href="{{ url_for('attendance_report', event_id=event.id) }}">
+            <button type="button">View Attendance Report</button>
+        </a>
+
+        <div class="section">
+            <h2>Create Workshop Session</h2>
+
+            <form method="POST" action="{{ url_for('create_session', event_id=event.id) }}">
+
+                <input type="text" name="title" placeholder="Session Title" required>
+
+                <br>
+
+                <input type="date" name="session_date" required>
+
+                <br>
+
+                <input type="text" name="start_time" placeholder="Start Time (10:00)" required>
+
+                <br>
+
+                <input type="text" name="end_time" placeholder="End Time (11:00)" required>
+
+                <br>
+
+                <button type="submit">Create Session</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Workshop Sessions</h2>
+
+            {% if sessions %}
+            {% for session in sessions %}
+            <div class="participant">
+                <h3>{{ session.title }}</h3>
+
+                <p>Date: {{ session.session_date }}</p>
+                <p>Time: {{ session.start_time }} - {{ session.end_time }}</p>
+
+                <a href="{{ url_for('session_details', session_id=session.id) }}">
+                    <button type="button">View Session</button>
+                </a>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No sessions created yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <h2>Register Participant</h2>
+
+            <form method="POST" action="{{ url_for('register_participant', event_id=event.id) }}">
+
+                <input type="text" name="name" placeholder="Participant Name" required>
+
+                <br>
+
+                <input type="email" name="email" placeholder="Participant Email" required>
+
+                <br>
+
+                <button type="submit">Register Participant</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Participants</h2>
+
+            {% if participants %}
+            {% for participant in participants %}
+
+            <div class="participant">
+
+                <h3>{{ participant.name }}</h3>
+
+                <p>Email: {{ participant.email }}</p>
+
+                <p>
+                    Status:
+                    {% if participant.checked_in %}
+                    <strong style="color:green;">Checked In</strong>
+                    {% else %}
+                    <strong style="color:red;">Not Checked In</strong>
+                    {% endif %}
+                </p>
+
+                <p>QR Code: {{ participant.qr_code }}</p>
+
+                <img src="{{ url_for('static', filename='qr_codes/participant_' ~ participant.id ~ '.png') }}"
+                    alt="Participant QR Code">
+
+                {% if not participant.checked_in %}
+                <form method="POST" action="{{ url_for('check_in', participant_id=participant.id) }}">
+                    <button class="green" type="submit">
+                        Manual Check In
+                    </button>
+                </form>
+                {% else %}
+                <form method="POST" action="{{ url_for('check_out', participant_id=participant.id) }}">
+                    <button class="red" type="submit">
+                        Check Out
+                    </button>
+                </form>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+            {% else %}
+            <p>No participants registered yet.</p>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('generate_missing_qr', event_id=event.id) }}">
+                <button type="submit">Generate Missing QR Codes</button>
+            </form>
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('events') }}">
+            <button type="button">Back to Events</button>
+        </a>
+
+        <a href="{{ url_for('index') }}">
+            <button type="button">Dashboard</button>
+        </a>
+
+    </div>
+
+</body>
+
+</html>

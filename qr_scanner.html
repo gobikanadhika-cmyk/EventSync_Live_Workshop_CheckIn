@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner - EventSync</title>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4ff;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: #5145cd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #qr-reader {
+            width: 100%;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>EventSync QR Scanner</h1>
+        <p>Scan participant QR code to check in.</p>
+
+        <div id="qr-reader"></div>
+
+        <p id="qr-result">Waiting for QR code...</p>
+
+        <form id="qr-form" method="POST" action="{{ url_for('qr_checkin', event_id=event_id) }}">
+            <input type="hidden" id="qr-code" name="qr_code">
+        </form>
+
+        <button onclick="startQRScanner()">
+            Start QR Scanner
+        </button>
+
+        <br><br>
+
+        <a href="{{ url_for('event_details', event_id=event_id) }}">
+            Back to Event
+        </a>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/qr_scanner.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - EventSync</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>EventSync</h1>
+        <p>Workshop Event Registration</p>
+    </header>
+
+    <div class="container">
+
+        <section class="event-section">
+            <h2>Create New Workshop</h2>
+
+            <form action="/create-event" method="POST">
+                <label>Event Name</label>
+                <input type="text" name="name" required>
+
+                <br><br>
+
+                <label>Description</label>
+                <textarea name="description" required></textarea>
+
+                <br><br>
+
+                <label>Event Date</label>
+                <input type="date" name="date" required>
+
+                <br><br>
+
+                <label>Seat Capacity</label>
+                <input type="number" name="capacity" min="1" required>
+
+                <br><br>
+
+                <button type="submit">Create Event</button>
+            </form>
+        </section>
+
+        <br>
+
+        <section class="event-section">
+            <h2>Available Workshops</h2>
+
+            {% if events %}
+            {% for event in events %}
+            <div class="card">
+                <h3>{{ event.name }}</h3>
+                <p>{{ event.description }}</p>
+                <p>Date: {{ event.date }}</p>
+                <p>Capacity: {{ event.capacity }}</p>
+
+                <a href="{{ url_for('event_details', event_id=event.id) }}">
+                    View Participants / Register
+                    <br><br>
+
+                    <a href="{{ url_for('attendance_report', event_id=event.id) }}">
+                        <button type="button">View Attendance Report</button>
+                    </a>
+                </a>
+            </div>
+            <br>
+            {% endfor %}
+            {% else %}
+            <p>No workshops created yet.</p>
+            {% endif %}
+        </section>
+
+        <br>
+        <a href="/">Back to Dashboard</a>
+
+    </div>
+
+</body>
+
+</html>

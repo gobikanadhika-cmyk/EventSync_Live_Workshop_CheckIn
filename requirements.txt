@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+Flask-SocketIO
+Flask-Login
+Werkzeug
+eventlet
+qrcode[pil]

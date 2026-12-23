@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Report - EventSync</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>EventSync</h1>
+        <p>Workshop Attendance Report</p>
+    </header>
+
+    <div class="container">
+
+        <!-- EVENT DETAILS -->
+        <section class="event-section">
+
+            <h2>{{ event.name }}</h2>
+
+            <p>
+                <strong>Event Date:</strong>
+                {{ event.date }}
+            </p>
+
+            <p>
+                <strong>Event Capacity:</strong>
+                {{ event.capacity }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ event.description or 'No description available' }}
+            </p>
+
+        </section>
+
+        <br>
+
+        <!-- ATTENDANCE DASHBOARD -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Participants</h3>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Checked In</h3>
+                <h2>{{ checked_in }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Not Checked In</h3>
+                <h2>{{ not_checked_in }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Checked Out</h3>
+                <h2>{{ checked_out }}</h2>
+            </div>
+
+        </section>
+
+        <br>
+
+        <!-- ATTENDANCE SUMMARY -->
+        <section class="event-section">
+
+            <h2>Attendance Summary</h2>
+
+            <p>Total Participants: {{ total }}</p>
+
+            <p>Checked In: {{ checked_in }}</p>
+
+            <p>Not Checked In: {{ not_checked_in }}</p>
+
+            <p>Checked Out: {{ checked_out }}</p>
+
+        </section>
+
+        <br>
+
+        <!-- CSV DOWNLOAD -->
+        <section class="event-section">
+
+            <h2>Download Attendance</h2>
+
+            <p>
+                Download the complete participant attendance
+                report in CSV format.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('download_attendance_csv',
+        event_id=event.id) }}">
+
+                <button type="button">
+                    Download CSV Report
+                </button>
+
+            </a>
+
+        </section>
+
+        <br>
+
+        <!-- NAVIGATION -->
+        <a href="{{ url_for('event_details',
+    event_id=event.id) }}">
+            Back to Event Details
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('events') }}">
+            Back to Events
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('index') }}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

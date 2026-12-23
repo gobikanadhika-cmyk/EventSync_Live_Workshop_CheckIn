@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Attendance - EventSync</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>EventSync</h1>
+        <p>Session-wise Attendance Management</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SESSION DETAILS -->
+        <section class="event-section">
+            <h2>{{ session.title }}</h2>
+
+            <p>
+                <strong>Session Date:</strong>
+                {{ session.session_date }}
+            </p>
+
+            <p>
+                <strong>Start Time:</strong>
+                {{ session.start_time or 'Not specified' }}
+            </p>
+
+            <p>
+                <strong>End Time:</strong>
+                {{ session.end_time or 'Not specified' }}
+            </p>
+        </section>
+
+        <br>
+
+        <!-- PARTICIPANT ATTENDANCE -->
+        <section class="event-section">
+
+            <h2>Participant Attendance</h2>
+
+            {% if participants %}
+
+            {% for participant in participants %}
+
+            <div class="card">
+
+                <h3>{{ participant.name }}</h3>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ participant.email }}
+                </p>
+
+                {% if participant.id in attendance_map %}
+
+                <p>
+                    <strong>Status:</strong>
+                    <span style="color: green;">Present</span>
+                </p>
+
+                <p>
+                    <strong>Attendance Time:</strong>
+                    {{ attendance_map[participant.id].attendance_time }}
+                </p>
+
+                {% else %}
+
+                <p>
+                    <strong>Status:</strong>
+                    Not Marked
+                </p>
+
+                <form action="{{ url_for('session_attendance',
+                            session_id=session.id,
+                            participant_id=participant.id) }}" method="POST">
+
+                    <button type="submit">
+                        Mark Attendance
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+            <br>
+
+            {% endfor %}
+
+            {% else %}
+
+            <p>No participants registered for this event.</p>
+
+            {% endif %}
+
+        </section>
+
+        <br>
+
+        <!-- SESSION REPORT BUTTON -->
+        <section class="event-section">
+
+            <h2>Session Report</h2>
+
+            <p>View the attendance summary for this session.</p>
+
+            <a href="{{ url_for('session_report',
+        session_id=session.id) }}">
+
+                <button type="button">
+                    View Session Report
+                </button>
+
+            </a>
+
+        </section>
+
+        <br>
+
+        <!-- NAVIGATION -->
+        <a href="{{ url_for('event_details',
+    event_id=session.event_id) }}">
+            Back to Event Details
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('index') }}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

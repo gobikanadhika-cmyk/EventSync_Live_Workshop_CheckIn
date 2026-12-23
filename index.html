@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EventSync - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>EventSync</h1>
+        <p>Live Workshop Check-In System</p>
+    </header>
+
+    <div class="container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <h2>Welcome to EventSync Dashboard</h2>
+
+            <p>
+                Manage workshop events, participant registrations
+                and live attendance from one place.
+            </p>
+
+        </section>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Events</h3>
+                <h2 id="totalEvents">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Participants</h3>
+                <h2 id="totalParticipants">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Checked In</h3>
+                <h2 id="checkedIn">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Available Seats</h3>
+                <h2 id="availableSeats">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- WORKSHOP MANAGEMENT -->
+        <section class="event-section">
+
+            <h2>Workshop Management</h2>
+
+            <p>
+                Create new workshops and manage participant details.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('events') }}">
+                <button type="button">
+                    Create / Manage Events
+                </button>
+            </a>
+
+            <br><br>
+
+            <a href="{{ url_for('audit_logs') }}">
+                <button type="button">
+                    View Audit History
+                </button>
+            </a>
+
+        </section>
+
+    </div>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>
